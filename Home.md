@@ -32,17 +32,40 @@ Serialized, it would look like this:
 
 ##### Embedded resources
 
+Embed a resource in a representation like this:
+
+```java
+builder.addEmbedded("res", myResource);
+```
 Embedded resources can be used for a variety of reasons. One reason might be that a related resource is very important to a given resource, and it doesn't make sense to present the given resource without the entire content of the related resource. Another reason might be to increase performance and save bandwidth, see "Expanding links into embeds" for more info on how this can be done efficiently.  
 One important thing to note about embedded resources, is that they are recursive. Each embed is an entire HAL representation of a resource, complete with its own links and embeds.  
 This means that 
 * embedding many resources with many of their own resources can increase the size of your serialized object quickly
 * circular embeds will cause a stack overflow 
 
-
-
 ##### Linked resources
 
+Adding a linked resource is just like adding an embedded resource, just use   
+```java
+builder.addLink("res", myLink)
+```  
+While resources you want to embed must be sub-classes of `HalResource`, links can be a `HalResource`, a `HalLink` or a `URL`(the url method is just a convenience method for creating a `HalLink`). Read more about HAL links in the section on `HalLink`s. 
+
 ###### Expanding links into embeds 
+
+##### Collections of linked and embedded resources
+
+Links or embeds can be collections as well as a singe resource. Adding a collection straight up is just the same as a single resource.
+
+```java
+Collection<MyResourceImpl> resources = new LinkedList<>();
+
+builder.addLink("otherThings", resources);
+//or
+builder.addEmbedded("otherThings", resources);
+```
+
+However the builder also has some functionality for handing name collisions. Adding two single resources of the same type (link or embed) will cause them to be put together into a collection. Adding a collection of resources when there already exists a single resource of the same type with the same name will cause that resource to be added to the collection. Adding a single resource when there already exists a collection of resources of the same type with the same name will cause that resource to be added to the collection.
 
 ### `HalLink`
 
