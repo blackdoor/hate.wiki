@@ -1,10 +1,10 @@
 The hate library is made up of a few core components, `HalResource`s, `HalLink`s, and `HalRepresentation`s.
 
-### `HalResource`
+### HalResource
 
 All of your model objects will implement `HalResource`. By implementing the methods in this interface, users of your class will be able to serialize, embed, or link your model in HAL format. 
 
-### `HalRepresentation`
+### HalRepresentation
 
 The `HalRepresentation` and `HalRepresentationBuilder` classes are the meat of the hate library. Like in the HAL spec, a `HalRepresentation` is made up of properties, embedded resources and linked resources. `HalRepresentation`s are created using the `HalRepresentationBuilder`. Obtain a builder with `HalRepresentation.builder()`, easy.
 
@@ -67,7 +67,7 @@ builder.addEmbedded("otherThings", resources);
 
 However the builder also has some functionality for handing name collisions. Adding two single resources of the same type (link or embed) will cause them to be put together into a collection. Adding a collection of resources when there already exists a single resource of the same type with the same name will cause that resource to be added to the collection. Adding a single resource when there already exists a collection of resources of the same type with the same name will cause that resource to be added to the collection.
 
-### `HalLink`
+### HalLink
 
 In HAL a link is used to express when a given resource has a relationship with another resource, but the related resource is either too large or not important enough to be embedded with the given resource. Instead of embedding the related resource, a link tells where and (optionally) how to access the related resource.
 
