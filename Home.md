@@ -53,6 +53,25 @@ While resources you want to embed must be sub-classes of `HalResource`, links ca
 
 ###### Expanding links into embeds 
 
+Sometimes you will want to change a linked resource into an embedded resource for an object which has already been configured. This can easily be done using a `HalResource` with `myResource.asEmbedded("names", "of", "links")` or with a `HalRepresentationBuilder` using `myBuilder.expand("resourceName")`.
+
+##### Default implementation of `representationBuilder`
+
+By default, the `HalResource` interface implements the `representationBuilder` method for you. This allows for quick creation of objects which have a resource identifier, but no links from them to other resources. The default method uses [Jackson](https://github.com/FasterXML/jackson) to map your object's fields into HAL properties. The `ObjectMapper` used for this mapping (as well as for mapping/serialization done by `HalRepresentation.serialize()`, and `HalLink.toString()`) can be set with `HalRepresentation.useMapper(ObjectMapper)`.  
+If your object contains many more properties than it does linked or embedded resources, you might find it useful to invoke this default method and then modify the builder to suit you; rather than building the entire representation yourself. An example of how to do this with java 8 looks like this
+```java
+public HalRepresentationBuilder representationBuilder() {
+		return Order.super.representationBuilder()
+				.removeProperty("basket")
+				.removeProperty("customer")
+				.addLink("basket", basket)
+				.addLink("customer", customer);
+	}
+```
+
+Here `Order.super.representationBuilder()` is creating the builder for an `Order` automatically; however it adds everything from the instance as a property and we wanted `"basket"` and `"customer"` to be links, so we need to correct it slightly with `removeProperty` and then re-add those fields as links.  
+More info on invoking default methods from subclass implementations can be found [here](http://zeroturnaround.com/rebellabs/java-8-explained-default-methods/). (`Order` is the name of the class implementing `HalResource`)
+
 ##### Collections of linked and embedded resources
 
 Links or embeds can be collections as well as a singe resource. Adding a collection straight up is just the same as a single resource.
