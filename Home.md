@@ -61,7 +61,7 @@ By default, the `HalResource` interface implements the `representationBuilder` m
 If your object contains many more properties than it does linked or embedded resources, you might find it useful to invoke this default method and then modify the builder to suit you; rather than building the entire representation yourself. An example of how to do this with java 8 looks like this
 ```java
 public HalRepresentationBuilder representationBuilder() {
-		return Order.super.representationBuilder()
+		return HalResource.super.representationBuilder()
 				.removeProperty("basket")
 				.removeProperty("customer")
 				.addLink("basket", basket)
@@ -69,8 +69,8 @@ public HalRepresentationBuilder representationBuilder() {
 	}
 ```
 
-Here `Order.super.representationBuilder()` is creating the builder for an `Order` automatically; however it adds everything from the instance as a property and we wanted `"basket"` and `"customer"` to be links, so we need to correct it slightly with `removeProperty` and then re-add those fields as links.  
-More info on invoking default methods from subclass implementations can be found [here](http://zeroturnaround.com/rebellabs/java-8-explained-default-methods/). (`Order` is the name of the class implementing `HalResource`)
+Here `HalResource.super.representationBuilder()` is creating the builder automatically; however it adds everything from the instance as a property and we wanted `"basket"` and `"customer"` to be links, so we need to correct it slightly with `removeProperty` and then re-add those fields as links.  
+More info on invoking default methods from subclass implementations can be found [here](http://zeroturnaround.com/rebellabs/java-8-explained-default-methods/).
 
 ##### Collections of linked and embedded resources
 
