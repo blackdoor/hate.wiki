@@ -57,20 +57,7 @@ Sometimes you will want to change a linked resource into an embedded resource fo
 
 ##### Default implementation of `representationBuilder`
 
-By default, the `HalResource` interface implements the `representationBuilder` method for you. This allows for quick creation of objects which have a resource identifier, but no links from them to other resources. The default method uses [Jackson](https://github.com/FasterXML/jackson) to map your object's fields into HAL properties. The `ObjectMapper` used for this mapping (as well as for mapping/serialization done by `HalRepresentation.serialize()`, and `HalLink.toString()`) can be set with `HalRepresentation.useMapper(ObjectMapper)`.  
-If your object contains many more properties than it does linked or embedded resources, you might find it useful to invoke this default method and then modify the builder to suit you; rather than building the entire representation yourself. An example of how to do this with java 8 looks like this
-```java
-public HalRepresentationBuilder representationBuilder() {
-		return HalResource.super.representationBuilder()
-				.removeProperty("basket")
-				.removeProperty("customer")
-				.addLink("basket", basket)
-				.addLink("customer", customer);
-	}
-```
-
-Here `HalResource.super.representationBuilder()` is creating the builder automatically; however it adds everything from the instance as a property and we wanted `"basket"` and `"customer"` to be links, so we need to correct it slightly with `removeProperty` and then re-add those fields as links.  
-More info on invoking default methods from subclass implementations can be found [here](http://zeroturnaround.com/rebellabs/java-8-explained-default-methods/).
+See the [relevant wiki page](https://github.com/blackdoor/hate/wiki/Automatic-serialization-with-Jackson).
 
 ##### Collections of linked and embedded resources
 
